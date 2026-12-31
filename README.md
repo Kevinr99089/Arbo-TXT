@@ -38,7 +38,7 @@ Arbo TXT scans a storage and writes its whole content as a tree in a text file. 
 - You need Android 11 or later.
 - To scan the internal storage, Android asks you to allow access to all files.
 - The list contains names only, not sizes or dates.
-- The app only sees drives that Android has mounted. Some phones, Samsung ones in particular, may refuse NTFS drives.
+- The app only sees drives that Android has mounted. If yours does not show up, your phone may not support its format.
 - The on-screen preview stops at 300 lines, but the saved file is complete.
 - Very long lists are too big for the Android clipboard: save the file instead.
 - Something wrong? Please report it in the [Issues](https://github.com/Kevinr99089/Arbo-TXT/issues).
@@ -64,7 +64,7 @@ Arbo TXT parcourt un stockage et écrit tout son contenu sous forme d'arborescen
 - Il faut Android 11 ou plus récent.
 - Pour scanner le stockage interne, Android vous demande d'autoriser l'accès à tous les fichiers.
 - La liste contient uniquement les noms, pas les tailles ni les dates.
-- L'application ne voit que les disques montés par Android. Certains téléphones, notamment Samsung, peuvent refuser les disques en NTFS.
+- L'application ne voit que les disques montés par Android. Si le vôtre n'apparaît pas, votre téléphone ne prend peut-être pas en charge son format.
 - L'aperçu à l'écran s'arrête à 300 lignes, mais le fichier enregistré est complet.
 - Les très longues listes sont trop grosses pour le presse-papiers d'Android : enregistrez plutôt le fichier.
 - Un problème ? Signalez-le dans les [Issues](https://github.com/Kevinr99089/Arbo-TXT/issues).

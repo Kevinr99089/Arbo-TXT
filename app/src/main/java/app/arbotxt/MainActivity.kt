@@ -195,9 +195,9 @@ class MainActivity : Activity() {
                 .setTitle("Aucun disque externe détecté")
                 .setMessage(
                     "Android n'a monté aucun disque externe. Branche-le en OTG et vérifie qu'il apparaît " +
-                        "dans « Mes fichiers ». Si le disque est en NTFS, certains téléphones " +
-                        "(Samsung notamment) refusent de le monter : l'appli ne peut lire que ce " +
-                        "qu'Android a déjà monté. Tu peux aussi essayer « Choisir un dossier »."
+                        "dans « Mes fichiers ». S'il n'y est pas, ton téléphone ne prend peut-être pas " +
+                        "en charge son format : l'appli ne peut lire que ce qu'Android a déjà monté. " +
+                        "Tu peux aussi essayer « Choisir un dossier »."
                 )
                 .setPositiveButton("OK", null)
                 .show()
