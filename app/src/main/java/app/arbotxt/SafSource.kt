@@ -18,6 +18,8 @@ class SafSource private constructor(
             Document.COLUMN_DOCUMENT_ID,
             Document.COLUMN_DISPLAY_NAME,
             Document.COLUMN_MIME_TYPE,
+            Document.COLUMN_LAST_MODIFIED,
+            Document.COLUMN_SIZE,
         )
         val result = ArrayList<Entry>()
         try {
@@ -26,8 +28,10 @@ class SafSource private constructor(
                 while (it.moveToNext()) {
                     val id = it.getString(0)
                     val name = it.getString(1) ?: id
-                    val mime = it.getString(2)
-                    result.add(Entry(name, mime == Document.MIME_TYPE_DIR, id))
+                    val isDir = it.getString(2) == Document.MIME_TYPE_DIR
+                    val date = if (it.isNull(3)) 0L else it.getLong(3)
+                    val size = if (isDir || it.isNull(4)) UNKNOWN_SIZE else it.getLong(4)
+                    result.add(Entry(name, isDir, id, date, size))
                 }
             }
         } catch (_: Exception) {

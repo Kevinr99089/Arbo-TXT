@@ -40,10 +40,12 @@ class MainActivity : Activity() {
     private lateinit var btnInternal: Button
     private lateinit var btnExternal: Button
     private lateinit var btnFolder: Button
+    private lateinit var btnColumns: Button
     private lateinit var btnCancel: Button
     private lateinit var btnSave: Button
     private lateinit var btnCopy: Button
     private lateinit var resultFile: File
+    private lateinit var choices: List<ColumnChoice>
 
     private var shownPreviewVersion = -1
     private val numbers = NumberFormat.getInstance()
@@ -51,6 +53,7 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         resultFile = File(filesDir, "arbo.txt")
+        choices = ColumnSettings.load(this)
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -62,7 +65,7 @@ class MainActivity : Activity() {
             setTypeface(typeface, Typeface.BOLD)
         })
         root.addView(TextView(this).apply {
-            text = "Liste tous les dossiers et fichiers dans un .txt, en arborescence. " +
+            text = "Liste tous les dossiers et fichiers dans un .txt, en arborescence, avec les infos de ton choix. " +
                 "Lecture seule : rien n'est jamais modifié sur les disques scannés."
             textSize = 13f
             setPadding(0, dp(4), 0, dp(12))
@@ -79,6 +82,10 @@ class MainActivity : Activity() {
             text = "Inclure les fichiers cachés (commençant par un point)"
         }
         root.addView(hiddenBox)
+
+        btnColumns = button("") { chooseColumns() }
+        root.addView(btnColumns)
+        showColumns()
 
         status = TextView(this).apply { setPadding(0, dp(8), 0, dp(8)) }
         root.addView(status)
@@ -130,6 +137,7 @@ class MainActivity : Activity() {
         btnExternal.isEnabled = !running
         btnFolder.isEnabled = !running
         hiddenBox.isEnabled = !running
+        btnColumns.isEnabled = !running
         btnCancel.visibility = if (running) View.VISIBLE else View.GONE
         val ready = ScanState.hasResult && !running
         btnSave.visibility = if (ready) View.VISIBLE else View.GONE
@@ -139,6 +147,21 @@ class MainActivity : Activity() {
         } else {
             window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         }
+    }
+
+    private fun showColumns() {
+        val names = ColumnSettings.shown(choices).joinToString(", ") { it.short }
+        btnColumns.text = "Infos affichées : ${names.ifEmpty { "aucune" }}"
+    }
+
+    private fun chooseColumns() {
+        ColumnsDialog(this, choices) { chosen ->
+            val changed = ColumnSettings.shown(chosen) != ColumnSettings.shown(choices)
+            choices = chosen
+            ColumnSettings.save(this, chosen)
+            showColumns()
+            if (changed) ScanRunner.changeColumns(this, ColumnSettings.shown(chosen), resultFile)
+        }.show()
     }
 
     private fun dp(v: Int): Int = (v * resources.displayMetrics.density).toInt()
@@ -294,7 +317,7 @@ class MainActivity : Activity() {
         ) {
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), REQ_NOTIF)
         }
-        ScanRunner.start(this, source, hiddenBox.isChecked, resultFile)
+        ScanRunner.start(this, source, hiddenBox.isChecked, ColumnSettings.shown(choices), resultFile)
     }
 
     private companion object {
